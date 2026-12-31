@@ -99,14 +99,15 @@ footer{margin-top:clamp(56px,8vw,90px);border-top:1px solid var(--line);color:va
 
 <footer><div class="w"><span><span lang="ar">Fenkaro، من تطوير قصي، عمّان</span><span lang="en">Fenkaro, by Qusai in Amman</span></span><a href="#privacy"><span lang="ar">الخصوصية</span><span lang="en">Privacy</span></a><a href="#credits"><span lang="ar">برامج مستخدمة</span><span lang="en">Credits</span></a></div></footer>
 <!-- publish.bat writes version.js: version, size, checksum and the file in the folder "download". -->
-<script src="version.js"></script>
+<!-- Change the number behind the question mark with every version. Otherwise browsers keep the old file for a while. -->
+<script src="version.js?v=0.35.0"></script>
 <script>{
 // Fill these in when the site goes online. link: where the Setup file is, for example on GitHub Releases.
 // While link is empty, the button gives the file that version.js names, in the folder "download". Without one, it
 // takes the Setup file of this version from GitHub Releases (tag v + version).
 const SITE={link:'', instagram:'', email:''};
 
-const F=window.FENKARO||{version:'0.31.1',size:'69 MB'},url=SITE.link||F.file||`https://github.com/mrgucciii/Fenkaro/releases/download/v${F.version}/Fenkaro-Setup-${F.version}.exe`;
+const F=window.FENKARO||{version:'0.35.0',size:'72 MB',file:'download/Fenkaro-Setup-0.35.0.exe'},url=SITE.link||F.file||`https://github.com/mrgucciii/Fenkaro/releases/download/v${F.version}/Fenkaro-Setup-${F.version}.exe`;
 const $=i=>document.getElementById(i),R=document.documentElement,T=(a,e)=>`<span lang="ar">${a}</span><span lang="en">${e}</span>`;
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>';
 document.querySelectorAll('.get').forEach(d=>{
