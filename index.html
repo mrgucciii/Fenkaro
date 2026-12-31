@@ -73,7 +73,7 @@ footer{margin-top:clamp(56px,8vw,90px);border-top:1px solid var(--line);color:va
 <section id="install"><h2><span lang="ar">التثبيت</span><span lang="en">Installing</span></h2><ol>
 <li><span lang="ar">نزّل الملف ثم افتحه. لا تحتاج إلى تنزيل أي شيء آخر.</span><span lang="en">Download the file and open it. You don’t need anything else.</span></li>
 <li><span lang="ar">إذا ظهرت رسالة «<bdi>Windows protected your PC</bdi>» فاضغط <b><bdi>More info</bdi></b> ثم <b><bdi>Run anyway</bdi></b>. تظهر لأن البرنامج جديد ولم يُوقَّع رقميًا بعد. لا تفعل ذلك إلا إذا نزّلت الملف من هذا الموقع.</span><span lang="en">If Windows says “Windows protected your PC”, click <b><bdi>More info</bdi></b>, then <b><bdi>Run anyway</bdi></b>. It says so because the program is new and not signed yet. Only do this if the file came from this site.</span></li>
-<li><span lang="ar">اترك PawnIO محددًا ليقرأ البرنامج حرارة المعالج، ووافق على نقطة الاستعادة قبل أول تعديل.</span><span lang="en">Leave PawnIO ticked, so the program can read the processor temperature. Say yes to the restore point before your first tweak.</span></li></ol>
+<li><span lang="ar">اضغط «تثبيت»، ثم «فتح Fenkaro». ووافق على نقطة الاستعادة قبل أول تعديل.</span><span lang="en">Press Install, then Open Fenkaro. Say yes to the restore point before your first tweak.</span></li></ol>
 <div class="get" style="margin-top:26px"></div><p style="margin-top:12px;font-size:18px;color:var(--grey)"><span lang="ar">يعمل على ويندوز 10 (الإصدار 2004 أو أحدث) وويندوز 11، بنظام 64 بت. ما زال البرنامج نسخة تجريبية، فقد تصادف أخطاء.</span><span lang="en">It runs on Windows 10 (version 2004 or later) and Windows 11, 64-bit. It’s still a beta, so you may run into bugs.</span></p></section>
 
 <section id="questions" class="qa"><h2><span lang="ar">أسئلة</span><span lang="en">Questions</span></h2>
@@ -102,10 +102,11 @@ footer{margin-top:clamp(56px,8vw,90px);border-top:1px solid var(--line);color:va
 <script src="version.js"></script>
 <script>{
 // Fill these in when the site goes online. link: where the Setup file is, for example on GitHub Releases.
-// While link is empty, the button gives the Setup file of this version from GitHub Releases (tag v + version).
+// While link is empty, the button gives the file that version.js names, in the folder "download". Without one, it
+// takes the Setup file of this version from GitHub Releases (tag v + version).
 const SITE={link:'', instagram:'', email:''};
 
-const F=window.FENKARO||{version:'0.31.1',size:'69 MB'},url=SITE.link||`https://github.com/mrgucciii/Fenkaro/releases/download/v${F.version}/Fenkaro-Setup-${F.version}.exe`;
+const F=window.FENKARO||{version:'0.31.1',size:'69 MB'},url=SITE.link||F.file||`https://github.com/mrgucciii/Fenkaro/releases/download/v${F.version}/Fenkaro-Setup-${F.version}.exe`;
 const $=i=>document.getElementById(i),R=document.documentElement,T=(a,e)=>`<span lang="ar">${a}</span><span lang="en">${e}</span>`;
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>';
 document.querySelectorAll('.get').forEach(d=>{
