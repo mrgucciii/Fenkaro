@@ -100,20 +100,20 @@ footer{margin-top:clamp(56px,8vw,90px);border-top:1px solid var(--line);color:va
 <footer><div class="w"><span><span lang="ar">Fenkaro، من تطوير قصي، عمّان</span><span lang="en">Fenkaro, by Qusai in Amman</span></span><a href="#privacy"><span lang="ar">الخصوصية</span><span lang="en">Privacy</span></a><a href="#credits"><span lang="ar">برامج مستخدمة</span><span lang="en">Credits</span></a></div></footer>
 <!-- publish.bat writes version.js: version, size, checksum and the file in the folder "download". -->
 <!-- Change the number behind the question mark with every version. Otherwise browsers keep the old file for a while. -->
-<script src="version.js?v=0.35.0"></script>
+<script src="version.js?v=0.35.1"></script>
 <script>{
 // Fill these in when the site goes online. link: where the Setup file is, for example on GitHub Releases.
-// While link is empty, the button gives the file that version.js names, in the folder "download". Without one, it
-// takes the Setup file of this version from GitHub Releases (tag v + version).
+// While link is empty, the button gives the file in the folder "download". Its name has no version on purpose, and
+// what stands behind the question mark in version.js changes with every version, so that nobody gets an old one.
 const SITE={link:'', instagram:'', email:''};
 
-const F=window.FENKARO||{version:'0.35.0',size:'72 MB',file:'download/Fenkaro-Setup-0.35.0.exe'},url=SITE.link||F.file||`https://github.com/mrgucciii/Fenkaro/releases/download/v${F.version}/Fenkaro-Setup-${F.version}.exe`;
+const F=window.FENKARO||{size:'72 MB'},url=SITE.link||F.file||'download/Fenkaro-Setup.exe';
 const $=i=>document.getElementById(i),R=document.documentElement,T=(a,e)=>`<span lang="ar">${a}</span><span lang="en">${e}</span>`;
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>';
 document.querySelectorAll('.get').forEach(d=>{
   d.innerHTML=(url?`<a class="btn" href="${url}">${arrow}${T('تنزيل Fenkaro','Download Fenkaro')}</a>`:`<span class="btn off">${T('التنزيل قريبًا','Download coming soon')}</span>`)
   +('more' in d.dataset?`<a class="btn ghost" href="#features">${T('كيف يفيدك؟','How it helps')}</a>`:'')
-  +`<small>${T(`مجاني، لويندوز 10 و11. <span class="nb">الإصدار ${F.version}${F.size?`، ${F.size.replace(' MB',' ميغابايت')}`:''}</span>`,`Free, for Windows 10 and 11. <span class="nb">Version ${F.version}${F.size?`, ${F.size}`:''}</span>`)}</small><small class="next" role="status"></small>`;
+  +`<small>${T(`مجاني، لويندوز 10 و11${F.size?`. <span class="nb">${F.size.replace(' MB',' ميغابايت')}</span>`:''}`,`Free, for Windows 10 and 11${F.size?`. <span class="nb">${F.size}</span>`:''}`)}</small><small class="next" role="status"></small>`;
   const a=d.querySelector('a.btn:not(.ghost)');
   if(a)a.addEventListener('click',()=>d.querySelector('.next').innerHTML=T('عندما ينتهي التنزيل افتح الملف. <a href="#install">خطوات التثبيت</a>','When the download is done, open the file. <a href="#install">How to install</a>'));
 });
