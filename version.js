@@ -1,1 +1,1 @@
-window.FENKARO={version:'0.40.0',size:'73 MB',sha256:'f4ad96a18cae1f8aae7fa32cac4d8805197b28ba055888cdcf69d45ef2cf0859',file:'download/Fenkaro-Setup.exe?f4ad96a1'};
+window.FENKARO={version:'0.41.0',size:'73 MB',sha256:'a2b30b52fbb4d1c5c2fe52228bb2eba8751bdd9b237ce8f79fa0a10b4f807902',file:'download/Fenkaro-Setup.exe?a2b30b52'};
